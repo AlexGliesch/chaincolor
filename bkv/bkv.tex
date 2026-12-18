@@ -1,7 +1,7 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage[english]{babel}
 \usepackage[left=2cm,top=2.5cm,right=2cm,bottom=2cm]{geometry}
-\usepackage[natbib,style=numeric,backend=bibtex8,doi=false,isbn=false]{biblatex}
+\usepackage[natbib,style=numeric,backend=bibtex8,doi=false,isbn=false,maxbibnames=99]{biblatex}
 \usepackage{color}
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -39,7 +39,7 @@
 % \pagestyle{empty}
 
 \title{Best-known clique and chromatic numbers for DIMACS instances}
-\date{\today}
+\date{\today\\{\small First version: November 5, 2021}}
 \author{Alex Gliesch}
 \maketitle
 \vspace{-0.5cm}
@@ -49,6 +49,20 @@
 % \input{tablejustref}
 \input{table}
 \end{landscape}
+
+\section*{Notes}
+
+\begin{itemize}
+  \item $n$ is the number of vertices and $m$ the number of distinct undirected edges of the instance file, without self-loops and repeated edges. Some file headers and papers give other values: the headers of queen10\_10 to queen16\_16 count every edge twice, the files of abb313GPIA, ash331GPIA and will199GPIA repeat some edges, and the file of homer has a self-loop.
+  \item Upper bounds on $\omega$ cited from \textcite{Gualandi2012} and \textcite{Held2011} are the clique sizes those papers report. They were found by a heuristic, computed with Cliquer or taken from the literature, and were not checked here to be proven upper bounds. An upper bound marked $\omega\leq\chi$ follows from the upper bound on $\chi$.
+  \item The lower bounds on $\chi$ of 1-Insertions\_5, 1-Insertions\_6, 2-Insertions\_5, 3-Insertions\_5 and 4-Insertions\_4 are those that \textcite{Zheng2026} report on their web page, from generalized Mycielski constructions. In December 2026 they had not yet appeared in a paper. The best lower bounds published before are 4, 4, 3, 3 and 3, by \textcite{Mendez-Diaz2006}.
+\end{itemize}
+
+\section*{Revisions}
+
+\begin{itemize}
+  \item December 2026. The lower bounds on $\chi$ of 1-Insertions\_5, 1-Insertions\_6, 2-Insertions\_5, 3-Insertions\_5 and 4-Insertions\_4 had no valid source, because upper bounds had been entered by mistake; they now cite \textcite{Zheng2026}. Corrected the references for the lower bounds of 2-Insertions\_4, 3-Insertions\_4 and 5-FullIns\_4. Corrected the upper bounds on $\omega$ of flat1000\_50\_0, flat1000\_60\_0, flat1000\_76\_0, r1000.1c and r250.1. Corrected $n$ or $m$ of myciel3, myciel4, mulsol.i.5, school1, DSJC250.5, DSJC500.9, abb313GPIA, ash331GPIA, homer, and queen10\_10 to queen16\_16. Thanks to Fabio Furini for reporting most of these errors and to Marcus Ritt for checking them.
+\end{itemize}
 
 \section*{Other useful resources}
 
